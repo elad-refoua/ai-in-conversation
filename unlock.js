@@ -65,7 +65,7 @@
   function chunk(cid) {
     var b = ENC.bins[cid];
     if (!b) return Promise.reject(new Error('no chunk ' + cid));
-    return fetch('d/' + cid + '.bin', { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
+    return fetch('d/' + cid + '.bin?v=2', { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
       if (!r.ok) throw new Error('chunk ' + cid + ': ' + r.status);
       return r.arrayBuffer();
     }).then(function (ct) {
