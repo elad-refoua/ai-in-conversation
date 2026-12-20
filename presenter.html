@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-page="presenter" class="wait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src data:; media-src blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<title>מצגת · Presentation</title>
+<link rel="icon" href="data:,">
+<style id="lock-style">
+  html, body { margin: 0; height: 100%; }
+  body { background: #14130F; color: #F4EBDA; font-family: "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif; }
+  html.wait #lock { visibility: hidden; }
+  #lock { min-height: 100vh; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; }
+  #lock-form { width: 340px; max-width: 100vw; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; }
+  #lock-form label { font-size: 26px; font-weight: bold; color: #D9B777; }
+  #lock-pw { font-size: 20px; padding: 12px 14px; border: 1px solid #6b6352; border-radius: 6px; background: #1F1D18; color: #F4EBDA; text-align: left; }
+  #lock-pw:focus { outline: 2px solid #D9B777; outline-offset: 1px; }
+  #lock-go { font: bold 20px "Segoe UI", Arial, sans-serif; padding: 12px; border: 0; border-radius: 6px; background: #D9B777; color: #14130F; cursor: pointer; }
+  #lock-go:disabled { opacity: .6; cursor: default; }
+  #lock-msg { min-height: 26px; margin: 0; font-size: 18px; line-height: 1.4; color: #CDBFA5; }
+  #lock-msg.wrong, #lock-msg.broken, #lock-msg.missing, #lock-msg.nocrypto, #lock-msg.empty { color: #F0A7A0; }
+body{background:radial-gradient(ellipse at 15% 8%,#174751 0,transparent 64%),#09252f;color:#fff5e4;font-family:Arial,sans-serif}
+#lock{display:grid;place-items:center;min-height:100%;padding:0}
+#lock-form{box-sizing:border-box;width:min(88vw,390px);gap:13px;text-align:start;display:flex;flex-direction:column}
+#lock-form h1{margin:0 0 22px;padding-block-start:22px;font-size:clamp(32px,6vw,45px);letter-spacing:-.025em;border-top:2px solid #dfb66b;color:#fff5e4;line-height:1.2}
+#lock-pw,#lock-go{width:100%;height:56px;border-radius:9px;box-sizing:border-box}
+#lock-pw{background:#fffaf0;color:#09242c;font-family:inherit;outline-offset:3px}
+#lock-form label{font:400 19px/1.4 Arial,sans-serif}
+#lock-go{font-size:19px;background:#f1c881;color:#082630}
+#lock-go:hover{background:#ffde9f}
+#lock-msg{min-height:25px;font-size:17px}
+#lock-form a{color:#ebcca0;text-underline-offset:5px;align-self:center;font-size:17px}
+@media(max-height:420px){#lock-form h1{display:none}#lock-form{gap:7px}#lock-pw,#lock-go{height:44px}}
+
+</style>
+</head>
+<body>
+<main id="lock">
+  <form id="lock-form" novalidate>
+    <label for="lock-pw">סיסמה</label>
+    <input id="lock-pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" autofocus>
+    <button id="lock-go" type="submit">כניסה</button>
+    <p id="lock-msg" role="alert" aria-live="polite"
+       data-wrong="הסיסמה שגויה. נסו שוב."
+       data-empty="הקלידו את הסיסמה."
+       data-busy="פותח..."
+       data-nocrypto="הדפדפן הזה לא יכול לפתוח את המצגת. נסו Chrome או Edge עדכניים."
+       data-missing="קובץ המצגת לא נטען. רעננו את הדף."
+       data-broken="המצגת לא נפתחה. רעננו את הדף."></p>
+  </form>
+  <noscript><p>כדי לפתוח את המצגת צריך JavaScript.</p></noscript>
+</main>
+<script src="talk.enc.js"></script>
+<script src="unlock.js"></script>
+</body>
+</html>
