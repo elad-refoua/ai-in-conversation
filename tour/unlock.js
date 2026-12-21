@@ -65,7 +65,7 @@
   function chunk(cid) {
     var b = ENC.bins[cid];
     if (!b) return Promise.reject(new Error('no chunk ' + cid));
-    return fetch('d/' + cid + '.bin?v=g1', { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
+    return fetch('d/' + cid + '.bin?v=g2', { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
       if (!r.ok) throw new Error('chunk ' + cid + ': ' + r.status);
       return r.arrayBuffer();
     }).then(function (ct) {
@@ -213,7 +213,7 @@
     });
   }
 
-  const sets={he:'p1',en:'p2',fallback:'p3'},cache={};
+  const sets={he:'p4',en:'p5',fallback:'p3'},cache={};
   function getPanels(k){
     if(!Object.hasOwn(sets,k))return Promise.reject(new Error('unknown set'));
     if(!cache[k])cache[k]=chunk(sets[k]).then(buf=>JSON.parse(td.decode(buf))).catch(e=>{delete cache[k];throw e});
